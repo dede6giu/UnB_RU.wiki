@@ -28,25 +28,41 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 | Controle de escopo de página | Dono do sistema | Cada tipo de usuário só acessa as próprias páginas |
 
 ### Responsáveis e pontos
-| Issue | Responsável | Pontos propostos |
-| --- | --- | --- |
-| Cadastro | - | 1 |
-| Recarga | - | 1 |
-| Extrato | - | 2 |
-| Login do operador | - | 1 |
-| Configuração de ponto | - | 1 |
-| Validação de entrada | - | 1 |
-| Histórico local | - | 2 |
-| Gestão | - | 5 |
-| Relatório global | - | 3 |
-| Cardápio | - | 1 |
-| PDF do extrato | - | 2 |
-| PDF do relatório | - | 2 |
-| Inscrição FastPass | - | - |
-| Notificação do sorteio | - | - |
-| Validação FastPass | - | - |
-| Turnos e time-frames | - | - |
-| Escopo de página | - | - |
+| **Feature**             | **Responsável** | **Pontos propostos** |
+| :---------------------- | :-------------- | :------------------: |
+| access_control          |                 | 1                    |
+| accesspoint_logout      |                 | 1                    |
+| accesspoint_setup       |                 | 1                    |
+| cardapio_public         |                 | 1                    |
+| cardapio_widget         |                 | 1                    |
+| fastpass_access_control |                 | 1                    |
+| fastpass_enroll         |                 | 1                    |
+| fastpass_notification   |                 | 1                    |
+| fastpass_pass           |                 | 1                    |
+| fastpass_quota          |                 | 1                    |
+| fastpass_status         |                 | 1                    |
+| history_global          |                 | 2                    |
+| history_global_export   |                 | 3                    |
+| history_student         | Evelyn Soares   | 2                    |
+| history_student_export  | Evelyn Soares   | 3                    |
+| history_turnstile       |                 | 2                    |
+| login_admin             |                 | 1                    |
+| login_operator          |                 | 1                    |
+| login_student           |                 | 1                    |
+| page_scopes             |                 | 0                    |
+| restaurant_add          | José Antônio    | 1                    |
+| restaurant_edit         | José Antônio    | 1                    |
+| restaurant_removal      | José Antônio    | 1                    |
+| shift_edit              |                 | 1                    |
+| signup_student          |                 | 1                    |
+| timeframe_add           |                 | 1                    |
+| timeframe_removal       |                 | 1                    |
+| timeframe_settings      |                 | 2                    |
+| turnstile_add           | José Antônio    | 1                    |
+| turnstile_edit          | José Antônio    | 1                    |
+| turnstile_removal       | José Antônio    | 1                    |
+| turnstile_mode          | José Antônio    | 1                    |
+| wallet_add              | Evelyn Soares   | 1                    |
 
 ### Política de commits, branches e revisão
 O roteiro sugere Conventional Commits, uma branch por sprint e revisão de cada PR por outro aluno. O que segue é o que já aparece no repositório; a política oficial do grupo é .
