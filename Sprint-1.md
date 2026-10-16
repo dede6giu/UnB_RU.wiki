@@ -31,8 +31,8 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 | **Feature**             | **Responsável** | **Pontos propostos** |
 | :---------------------- | :-------------- | :------------------: |
 | access_control          |                 | 1                    |
-| accesspoint_logout      |                 | 1                    |
-| accesspoint_setup       |                 | 1                    |
+| accesspoint_logout      | Anna Luiza      | 1                    |
+| accesspoint_setup       | Anna Luiza      | 1                    |
 | cardapio_public         |                 | 1                    |
 | cardapio_widget         |                 | 1                    |
 | fastpass_access_control |                 | 1                    |
@@ -46,10 +46,10 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 | history_student         | Evelyn Soares   | 2                    |
 | history_student_export  | Evelyn Soares   | 3                    |
 | history_turnstile       |                 | 2                    |
-| login_admin             |                 | 1                    |
-| login_operator          |                 | 1                    |
-| login_student           |                 | 1                    |
-| page_scopes             |                 | 0                    |
+| login_admin             | Anna Luiza      | 1                    |
+| login_operator          | Anna Luiza      | 1                    |
+| login_student           | Anna Luiza      | 1                    |
+| page_scopes             | Anna Luiza      | 0                    |
 | restaurant_add          | José Antônio    | 1                    |
 | restaurant_edit         | José Antônio    | 1                    |
 | restaurant_removal      | José Antônio    | 1                    |
