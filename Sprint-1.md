@@ -81,8 +81,6 @@ O roteiro sugere Conventional Commits, uma branch por sprint e revisão de cada 
 **Revisão.** Todo PR para a branch da sprint é revisado por outro integrante do grupo antes do merge.
 
 ### Uso de IA
-- **IA:** Claude (Anthropic)
+- **IA:** Claude (Anthropic) - Opus 5.5
 - **Onde:** rascunho e revisão dos cenários BDD das issues,  corrigir a sintaxe, revisar a estrutura e traduzir para inglês; para estruturar o Wiki de acordo com os issues #1 a #21.
 - **Estratégia:** As features eram escritas, a IA apontava inconsistências e o cenário era resolvido. Nenhum código foi gerado.
-
-usei o claude (Opus 5.5). pra rascunho e revisão dos cenários BDD das issues, principalmente pra corrigir a sintaxe e inglês. n gerou codigo
