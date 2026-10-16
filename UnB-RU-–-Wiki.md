@@ -12,8 +12,8 @@ Sistema de gerenciamento para o Restaurante Universitário da UnB.
 ## Sprint 1
 
 ### Papéis
-Scrum Master: José Antônio Alcântara da Silva de Andrade
-Product Owner: Evelyn Soares Pereira
+- Scrum Master: José Antônio Alcântara da Silva de Andrade
+- Product Owner: Evelyn Soares Pereira
 
 ### Funcionalidades e regras de negócio
 O sistema tem quatro tipos de usuário: estudante, operador (funcionário na catraca), administrador e visitante não logado. Cada funcionalidade abaixo é uma issue da Sprint 1; as regras vêm dos cenários discutidos nas issues e do Figma.
