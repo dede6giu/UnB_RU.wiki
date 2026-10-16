@@ -82,5 +82,7 @@ O roteiro sugere Conventional Commits, uma branch por sprint e revisão de cada 
 
 ### Uso de IA
 - **IA:** Claude (Anthropic)
-- **Onde:** na fastpass_notification e fastpass_access_control, os cenários foram escritos em português e a IA foi usada para revisar a estrutura e traduzir para inglês; para estruturar o Wiki de acordo com os issues #1 a #21.
+- **Onde:** rascunho e revisão dos cenários BDD das issues,  corrigir a sintaxe, revisar a estrutura e traduzir para inglês; para estruturar o Wiki de acordo com os issues #1 a #21.
 - **Estratégia:** As features eram escritas, a IA apontava inconsistências e o cenário era resolvido. Nenhum código foi gerado.
+
+usei o claude (Opus 5.5). pra rascunho e revisão dos cenários BDD das issues, principalmente pra corrigir a sintaxe e inglês. n gerou codigo
