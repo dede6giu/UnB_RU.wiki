@@ -11,6 +11,6 @@ Sistema de gerenciamento para o Restaurante Universitário da UnB.
 
 ## Sprints
 
--[[Sprint 1]]
--[[Sprint 2]]
--[[Sprint 3]]
+- [[Sprint 1 - Especificação BDD|Sprint 1]]
+- [[Sprint 2]]
+- [[Sprint 3]]
