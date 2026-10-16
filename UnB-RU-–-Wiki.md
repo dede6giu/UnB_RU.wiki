@@ -1,5 +1,3 @@
-# UnB RU – Wiki
-
 Sistema de gerenciamento para o Restaurante Universitário da UnB.
 
 ## Integrantes
