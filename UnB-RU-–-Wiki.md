@@ -41,18 +41,18 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 ### Responsáveis e pontos
 | Issue | Responsável | Pontos propostos |
 | --- | --- | --- |
-| Cadastro | - | - |
-| Recarga | - | - |
-| Extrato | - | - |
-| Login do operador | - | - |
-| Configuração de ponto | - | - |
-| Validação de entrada | - | - |
-| Histórico local | - | - |
-| Gestão | - | - |
-| Relatório global | - | - |
-| Cardápio | - | - |
-| PDF do extrato | - | - |
-| PDF do relatório | - | - |
+| Cadastro | - | 1 |
+| Recarga | - | 1 |
+| Extrato | - | 2 |
+| Login do operador | - | 1 |
+| Configuração de ponto | - | 1 |
+| Validação de entrada | - | 1 |
+| Histórico local | - | 2 |
+| Gestão | - | 5 |
+| Relatório global | - | 3 |
+| Cardápio | - | 1 |
+| PDF do extrato | - | 2 |
+| PDF do relatório | - | 2 |
 | Inscrição FastPass | - | - |
 | Notificação do sorteio | - | - |
 | Validação FastPass | - | - |
