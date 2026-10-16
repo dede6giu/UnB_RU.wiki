@@ -30,7 +30,7 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 ### Responsáveis e pontos
 | **Feature**             | **Responsável** | **Pontos propostos** |
 | :---------------------- | :-------------- | :------------------: |
-| access_control          |                 | 1                    |
+| access_control          | Luca            | 1                    |
 | accesspoint_logout      | Anna Luiza      | 1                    |
 | accesspoint_setup       | Anna Luiza      | 1                    |
 | cardapio_public         |                 | 1                    |
@@ -41,7 +41,7 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 | fastpass_pass           |                 | 1                    |
 | fastpass_quota          |                 | 1                    |
 | fastpass_status         |                 | 1                    |
-| history_global          |                 | 2                    |
+| history_global          | Luca            | 2                    |
 | history_global_export   |                 | 3                    |
 | history_student         | Evelyn Soares   | 2                    |
 | history_student_export  | Evelyn Soares   | 3                    |
@@ -54,7 +54,7 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 | restaurant_edit         | José Antônio    | 1                    |
 | restaurant_removal      | José Antônio    | 1                    |
 | shift_edit              |                 | 1                    |
-| signup_student          |                 | 1                    |
+| signup_student          | Luca            | 1                    |
 | timeframe_add           |                 | 1                    |
 | timeframe_removal       |                 | 1                    |
 | timeframe_settings      |                 | 2                    |
