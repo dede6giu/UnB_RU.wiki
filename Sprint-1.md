@@ -49,7 +49,7 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 | login_admin             | Anna Luiza      | 1                    |
 | login_operator          | Anna Luiza      | 1                    |
 | login_student           | Anna Luiza      | 1                    |
-| page_scopes             | Anna Luiza      | 0                    |
+| page_scopes             |                 | 0                    |
 | restaurant_add          | José Antônio    | 1                    |
 | restaurant_edit         | José Antônio    | 1                    |
 | restaurant_removal      | José Antônio    | 1                    |
