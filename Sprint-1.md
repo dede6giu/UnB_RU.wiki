@@ -33,7 +33,7 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 | access_control          | Luca            | 1                    |
 | accesspoint_logout      | Anna Luiza      | 1                    |
 | accesspoint_setup       | Anna Luiza      | 1                    |
-| cardapio_public         |                 | 1                    |
+| cardapio_public         | Gustavo         | 1                    |
 | cardapio_widget         |                 | 1                    |
 | fastpass_access_control |                 | 1                    |
 | fastpass_enroll         |                 | 1                    |
@@ -53,11 +53,11 @@ O sistema tem quatro tipos de usuário: estudante, operador (funcionário na cat
 | restaurant_add          | José Antônio    | 1                    |
 | restaurant_edit         | José Antônio    | 1                    |
 | restaurant_removal      | José Antônio    | 1                    |
-| shift_edit              |                 | 1                    |
+| shift_edit              | Gustavo         | 1                    |
 | signup_student          | Luca            | 1                    |
 | timeframe_add           |                 | 1                    |
-| timeframe_removal       |                 | 1                    |
-| timeframe_settings      |                 | 2                    |
+| timeframe_removal       | Gustavo         | 1                    |
+| timeframe_settings      | Gustavo         | 2                    |
 | turnstile_add           | José Antônio    | 1                    |
 | turnstile_edit          | José Antônio    | 1                    |
 | turnstile_removal       | José Antônio    | 1                    |
