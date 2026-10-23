@@ -84,3 +84,4 @@ O roteiro sugere Conventional Commits, uma branch por sprint e revisão de cada 
 - **IA:** Claude (Anthropic) - Opus 5.5, GPT
 - **Onde:** rascunho e revisão dos cenários BDD das issues,  corrigir a sintaxe, revisar a estrutura e traduzir para inglês; para estruturar o Wiki de acordo com os issues #1 a #21.
 - **Estratégia:** As features eram escritas, a IA apontava inconsistências e o cenário era resolvido. Nenhum código foi gerado.
+- **Prompt:** Geralmente era "revise esse cenário/feature e traduza pra inglês gramaticalmente correto". 
