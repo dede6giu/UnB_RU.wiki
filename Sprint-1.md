@@ -81,7 +81,14 @@ O roteiro sugere Conventional Commits, uma branch por sprint e revisão de cada 
 **Revisão.** Todo PR para a branch da sprint é revisado por outro integrante do grupo antes do merge.
 
 ### Uso de IA
+#### Sprint 1 - Parte 1
 - **IA:** Claude (Anthropic) - Opus 5.5, GPT
 - **Onde:** rascunho e revisão dos cenários BDD das issues,  corrigir a sintaxe, revisar a estrutura e traduzir para inglês; para estruturar o Wiki de acordo com os issues #1 a #21.
 - **Estratégia:** As features eram escritas, a IA apontava inconsistências e o cenário era resolvido. Nenhum código foi gerado.
 - **Prompt:** Geralmente era "revise esse cenário/feature e traduza pra inglês gramaticalmente correto". 
+
+#### Sprint 1 - Parte 2
+- **IA:** Claude (Anthropic) - Opus 5.5
+- **Onde:** Como apoio na revisão do modelo entidade-relacionamento, gerando as tabelas em código Mermaid. 
+- **Estratégia:** Após escrever no relatório como seriam todas as entidades, com seus respectivos atributos e cardinalidades, foi gerado o códido Mermaid somente das tabelas, que importamos pra o draw.io e fizemos as ligações já definidas previamente. E depois fomos ajustando manualmente de acordo com novas ideias e discussões do grupo
+- **Prompt:** "a partir da entidade e atributos definidos, gere o código Mermaid pra tabela pra importar no draw.io"
