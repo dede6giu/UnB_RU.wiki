@@ -5,6 +5,13 @@
 | login_operator | #44 | 1 | Anna Luiza | Mesmas regras do admin; após o login, vai para a Configuração de Ponto |
 | login_student | #45 | 1 | Anna Luiza | Matrícula no formato AA SS DDDDD (ano 00–26, semestre 10 ou 20); após o login, vai para o portal do estudante |
 | wallet_add | #59 | 3 | Evelyn Soares | Pacotes de refeições ou outra quantidade,a R$ 4,50 cada; pagamento por PIX ou cartão de crédito; os dados do cartão só são conferidos; com erro, continua na recarga com a mensagem e o saldo não muda; com sucesso, continua na recarga com o saldo novo e a recarga aparece no extrato |
+| restaurant_add | #47 | 1 | José Antônio | Restaurantes com nome e campus |
+| restaurant_edit | #48 | 1 | José Antônio | Não deve existir restaurantes com mesmo nome e campus |
+| restaurant_removal | #49 | 1 | José Antônio | Não é permitido destruir restaurantes com catracas operando |
+| signup_student | #51 | 1 | José Antônio | Criação de um Account 'student', nome não deve ser vazio |
+| turnstile_add | #55 | 1 | José Antônio | Catracas com nome, associadas a um restaurante e com um modo operacional |
+| turnstile_edit | #56 | 1 | José Antônio | Não deve existir catracas com mesmo nome associadas ao mesmo restaurante |
+| turnstile_removal | #58 | 1 | José Antônio | Catracas não podem ser destruídas se estão em operação |
 
 ### Features Complementares
 | Feature | Issue | Pontos | Responsável | Regras de negócio |
