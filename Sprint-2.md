@@ -12,8 +12,6 @@
 | turnstile_add | #55 | 1 | José Antônio | Catracas com nome, associadas a um restaurante e com um modo operacional |
 | turnstile_edit | #56 | 1 | José Antônio | Não deve existir catracas com mesmo nome associadas ao mesmo restaurante |
 | turnstile_removal | #58 | 1 | José Antônio | Catracas não podem ser destruídas se estão em operação |
-| cardapio_public | #30 | 1 | Gustavo Henrique | Acesso público; carrega o cardápio do cardapio.json; permite selecionar outros dias; mostra a refeição atual conforme os horários oficiais (07h–09h30, 11h–14h30 e 17h–19h30); informa quando nenhuma refeição está sendo servida |
-| cardapio_widget | #31 | 1 | Gustavo Henrique | Mostra a refeição atual ou a próxima, com o cardápio e o dia correspondente; entre refeições, indica a próxima; após o jantar, mostra o café da manhã do dia seguinte |
 
 ### Features Complementares
 | Feature | Issue | Pontos | Responsável | Regras de negócio |
@@ -22,6 +20,8 @@
 | accesspoint_logout | #28 | 1 | Anna Luiza | Pede confirmação antes de desconectar; ao confirmar, a catraca volta a ficar ativa; é possível cancelar |
 | history_student | #40 | 3 | Evelyn Soares | Lançamentos do mais novo para o mais antigo, com data e hora, tipo, meio e valor; cards de total gasto, refeições realizadas e total recarregado; filtros por período e por tipo; 10 lançamentos por página, mantendo os filtros |
 | history_student_export | #41 | 2 | Evelyn Soares | Exporta em PDF todos os lançamentos dos filtros escolhidos, com nome, matrícula, filtros, data da exportação, totais e saldo; sem lançamentos no filtro, volta para o extrato com um aviso |
+| cardapio_public | #30 | 1 | Gustavo Henrique | Acesso público; carrega o cardápio do cardapio.json; permite selecionar outros dias; mostra a refeição atual conforme os horários oficiais (07h–09h30, 11h–14h30 e 17h–19h30); informa quando nenhuma refeição está sendo servida |
+| cardapio_widget | #31 | 1 | Gustavo Henrique | Mostra a refeição atual ou a próxima, com o cardápio e o dia correspondente; entre refeições, indica a próxima; após o jantar, mostra o café da manhã do dia seguinte |
 
 
 ### Features Bônus
