@@ -1,6 +1,12 @@
 ### Papéis
 - Scrum Master: Anna Luiza Novaes Jansen Silva
 - Product Owner: Luca Valderramos Cirino
+- Desenvolvedores: todos os membros da equipe
+  - Anna Luiza Novaes Jansen Silva
+  - Evelyn Soares Pereira
+  - Gustavo Henrique Gomes Barbosa
+  - José Antônio Alcântara da Silva de Andrade
+  - Luca Valderramos Cirino
 
 ### Features Essenciais
 | Feature | Issue | Pontos | Responsável | Regras de negócio |
