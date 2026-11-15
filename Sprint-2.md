@@ -43,13 +43,13 @@
 
 #### O que não foi entregue
 
-| Feature | Issue | Pontos | Motivo | Destino |
-| :--- | :--- | :---: | :--- | :--- |
-| shift_edit | #50 | 1 | ... | Sprint 3 |
-| history_global | #38 | 2 | ... | Sprint 3 |
-| history_turnstile | #42 | 2 | ... | Sprint 3 |
-| history_global_export | #39 | 3 | ... | Sprint 3 |
-| **Total** | | **8** | | |
+| Feature | Issue | Pontos | Destino |
+| :--- | :--- | :---: | :--- |
+| shift_edit | #50 | 1 | Sprint 3 |
+| history_global | #38 | 2 | Sprint 3 |
+| history_turnstile | #42 | 2 | Sprint 3 |
+| history_global_export | #39 | 3 | Sprint 3 |
+| **Total** | | **8** | |
 
 Pontos conforme a estimativa da Sprint 1.
 
