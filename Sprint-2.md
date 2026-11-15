@@ -1,3 +1,7 @@
+### Papéis
+- Scrum Master: Anna Luiza Novaes Jansen Silva
+- Product Owner: Luca Valderramos Cirino
+
 ### Features Essenciais
 | Feature | Issue | Pontos | Responsável | Regras de negócio |
 | :--- | :--- | :--- | :--- | :--- |
@@ -24,12 +28,30 @@
 | cardapio_public | #30 | 1 | Gustavo Henrique | Acesso público; carrega o cardápio do cardapio.json; permite selecionar outros dias; mostra a refeição atual conforme os horários oficiais (07h–09h30, 11h–14h30 e 17h–19h30); informa quando nenhuma refeição está sendo servida |
 | cardapio_widget | #31 | 1 | Gustavo Henrique | Mostra a refeição atual ou a próxima, com o cardápio e o dia correspondente; entre refeições, indica a próxima; após o jantar, mostra o café da manhã do dia seguinte |
 
-
-
 ### Features Bônus
 | Feature | Issue | Pontos | Responsável | Regras de negócio |
 | :--- | :--- | :--- | :--- | :--- |
 
+### Velocity
+
+| Sprint | Pontos planejados | Pontos entregues | % entregue |
+| :--- | :---: | :---: | :---: |
+| Sprint 1 | — | — | — |
+| Sprint 2 | 29 | 21 | 72% |
+
+**Velocity da Sprint 2: 21 pontos**
+
+#### O que não foi entregue
+
+| Feature | Issue | Pontos | Motivo | Destino |
+| :--- | :--- | :---: | :--- | :--- |
+| shift_edit | #50 | 1 | ... | Sprint 3 |
+| history_global | #38 | 2 | ... | Sprint 3 |
+| history_turnstile | #42 | 2 | ... | Sprint 3 |
+| history_global_export | #39 | 3 | ... | Sprint 3 |
+| **Total** | | **8** | | |
+
+Pontos conforme a estimativa da Sprint 1.
 
 # Uso de IA
 | Integrante | Ferramenta | Parte do projeto | Estratégia |
