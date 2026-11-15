@@ -4,7 +4,7 @@
 | login_admin | #43 | 1 | Anna Luiza | Matrícula de 7 dígitos e senha de pelo menos 8 caracteres; recusa matrícula inválida ou inexistente e senha incorreta; após o login, vai para Restaurantes |
 | login_operator | #44 | 1 | Anna Luiza | Mesmas regras do admin; após o login, vai para a Configuração de Ponto |
 | login_student | #45 | 1 | Anna Luiza | Matrícula no formato AA SS DDDDD (ano 00–26, semestre 10 ou 20); após o login, vai para o portal do estudante |
-| wallet_add | #59 | 3 | Evelyn Soares | Pacotes de refeições ou outra quantidade,a R$ 4,50 cada; pagamento por PIX ou cartão de crédito; os dados do cartão só são conferidos; com erro, continua na recarga com a mensagem e o saldo não muda; com sucesso, continua na recarga com o saldo novo e a recarga aparece no extrato |
+| wallet_add | #59 | 1 | Evelyn Soares | Pacotes de refeições ou outra quantidade,a R$ 4,50 cada; pagamento por PIX ou cartão de crédito; os dados do cartão só são conferidos; com erro, continua na recarga com a mensagem e o saldo não muda; com sucesso, continua na recarga com o saldo novo e a recarga aparece no extrato |
 | restaurant_add | #47 | 1 | José Antônio | Restaurantes com nome e campus |
 | restaurant_edit | #48 | 1 | José Antônio | Não deve existir restaurantes com mesmo nome e campus |
 | restaurant_removal | #49 | 1 | José Antônio | Não é permitido destruir restaurantes com catracas operando |
