@@ -28,10 +28,6 @@
 | cardapio_public | #30 | 1 | Gustavo Henrique | Acesso público; carrega o cardápio do cardapio.json; permite selecionar outros dias; mostra a refeição atual conforme os horários oficiais (07h–09h30, 11h–14h30 e 17h–19h30); informa quando nenhuma refeição está sendo servida |
 | cardapio_widget | #31 | 1 | Gustavo Henrique | Mostra a refeição atual ou a próxima, com o cardápio e o dia correspondente; entre refeições, indica a próxima; após o jantar, mostra o café da manhã do dia seguinte |
 
-### Features Bônus
-| Feature | Issue | Pontos | Responsável | Regras de negócio |
-| :--- | :--- | :--- | :--- | :--- |
-
 ### Velocity
 
 | Sprint | Pontos planejados | Pontos entregues | % entregue |
