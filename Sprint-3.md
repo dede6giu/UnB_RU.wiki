@@ -13,6 +13,7 @@
 | :--- | :--- | :---: | :--- | :--- |
 | landing_page | #92 | 1 | Evelyn Soares | A página inicial (`/`) mostra o cardápio da próxima refeição e a entrada de cada perfil: login e cadastro do estudante, login do operador e do admin; funciona com ou sem login |
 | validation_terminal | #131 | 1 | Evelyn Soares | O operador digita a matrícula no Terminal de Validação; com saldo, libera a entrada e debita R$ 4,50; sem saldo ou com matrícula não cadastrada, bloqueia com mensagem; recarregar a página não debita de novo |
+| history_student (filtros do extrato) | #75 | 0 | Evelyn Soares | O extrato também filtra por refeição (café, almoço e jantar) e por restaurante; a refeição vem do turno gravado no acesso na hora da validação; a tabela mostra a refeição e o restaurante · catraca, e o PDF leva os filtros |
 
 ### Refatoração
 Medida com a nota de complexidade de cada método no RubyCritic (flog, baseada em ABC). Os testes continuaram passando antes e depois de cada refatoração.
@@ -23,6 +24,7 @@ Medida com a nota de complexidade de cada método no RubyCritic (flog, baseada e
 | `StatementsController#export_pdf` | 21,1 | 10,1 | #109 | Filtros repetidos viraram o método `filters`; a montagem do PDF foi para `statement_pdf` |
 | `StatementsController#show` | 18,0 | 7,8 | #109 | A consulta dos lançamentos foi para `filtered_transactions` |
 | `AccessControlController#check` | 16,4 | 13,8 | #131 | A regra de cobrar a refeição foi para `Student#pay_meal`, usada também pelo Terminal de Validação |
+| `StatementsController#filtered_transactions` | 17,2 | 12,8 | #75 | Com os filtros novos o método subiu para 17,2; os filtros passaram a ser lidos uma vez só |
 | `RestaurantsController#update` e `TurnstilesController#update` | 20,1 | 7,1 | #115 | Retiradas as respostas em JSON geradas pelo scaffold, que o sistema não usa |
 | `RestaurantsController#destroy` e `TurnstilesController#destroy` | 20,0 | 5,0 | #115 | Idem |
 | `RestaurantsController#create` e `TurnstilesController#create` | 19,7 | 6,8 | #115 | Idem |
@@ -83,7 +85,7 @@ As tarefas de refatoração, documentação, testes e bugs não têm pontos (só
 ### Uso de IA
 | Integrante | Ferramenta | Parte do projeto | Estratégia |
 |---|---|---|---|
-| Evelyn Soares | Claude Code, modelo Claude Opus 5.5 (Anthropic) | #92 Página inicial, #131 Terminal de Validação, #108 e #109 Refatoração do extrato, #115 Refatoração de restaurantes e catracas, correção de bugs | Usei o Claude Code como par de programação: para cada issue, eu definia o objetivo e o comportamento esperado, e ele propunha o código.<br>Nas features novas, segui TDD: primeiro o teste vermelho, depois o código mínimo para passar, pedindo explicação linha por linha da sintaxe que eu ainda não conhecia.<br>Na refatoração, medi a nota de cada método no RubyCritic antes e depois e dividi os métodos grandes em métodos menores; só aceitei a mudança quando os mesmos testes continuavam passando.<br>Nos bugs, reproduzia o erro no navegador, investigava a causa com a IA e escrevia primeiro um teste que mostrava o bug, para depois corrigir.<br>Só aprovava uma mudança depois de entendê-la e testá-la no navegador. |
+| Evelyn Soares | Claude Code, modelo Claude Opus 5.5 (Anthropic) | #92 Página inicial, #131 Terminal de Validação, #108 e #109 Refatoração do extrato, #115 Refatoração de restaurantes e catracas, #75 Filtros do extrato, correção de bugs | Usei o Claude Code como par de programação: para cada issue, eu definia o objetivo e o comportamento esperado, e ele propunha o código.<br>Nas features novas, segui TDD: primeiro o teste vermelho, depois o código mínimo para passar, pedindo explicação linha por linha da sintaxe que eu ainda não conhecia.<br>Na refatoração, medi a nota de cada método no RubyCritic antes e depois e dividi os métodos grandes em métodos menores; só aceitei a mudança quando os mesmos testes continuavam passando.<br>Nos bugs, reproduzia o erro no navegador, investigava a causa com a IA e escrevia primeiro um teste que mostrava o bug, para depois corrigir.<br>Só aprovava uma mudança depois de entendê-la e testá-la no navegador. |
 | Anna Luiza | | | |
 | Gustavo Henrique | | | |
 | José Antônio | | | |
