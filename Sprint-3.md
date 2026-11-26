@@ -54,7 +54,7 @@ Cobertura total: **96,39%**.
 | `restaurants_controller.rb` | 100% |
 | `statements_controller.rb` | 100% |
 | `student_portal_controller.rb` | 100% |
-| `student_sessions_controller.rb` | 90,9% |
+| `student_sessions_controller.rb` | 100% |
 | `turnstiles_controller.rb` | 100% |
 | `account.rb` | 100% |
 | `credit_card.rb` | 100% |
