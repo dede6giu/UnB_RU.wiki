@@ -31,8 +31,8 @@ Medida com a nota de complexidade de cada método no RubyCritic (flog, baseada e
 | `MenuCatalog#widget_menu_at` | 36,9 | (em andamento) | #110 | |
 | `MenusController#show` | 24,7 | (em andamento) | #111 | |
 | `AccessPointsController#create` | 29,8 | 12,9 | #112 | Extração da validação e da troca de catraca em métodos privados |
-| `create` dos logins de admin, operador e estudante | 25,0 | (em andamento) | #113 | |
-| `StudentSessionsController#newacc` | 21,5 | (em andamento) | #114 | |
+| `create` dos logins de admin, operador e estudante | 25,0 | 8,5 | #113 | |
+| `StudentSessionsController#newacc` | 21,5 | 16,0 | #114 | |
 
 Nota geral do RubyCritic: **86,18** antes das refatorações e **89,97** depois.
 
