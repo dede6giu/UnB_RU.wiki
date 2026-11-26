@@ -28,8 +28,8 @@ Medida com a nota de complexidade de cada método no RubyCritic (flog, baseada e
 | `RestaurantsController#update` e `TurnstilesController#update` | 20,1 | 7,1 | #115 | Retiradas as respostas em JSON geradas pelo scaffold, que o sistema não usa |
 | `RestaurantsController#destroy` e `TurnstilesController#destroy` | 20,0 | 5,0 | #115 | Idem |
 | `RestaurantsController#create` e `TurnstilesController#create` | 19,7 | 6,8 | #115 | Idem |
-| `MenuCatalog#widget_menu_at` | 36,9 | (em andamento) | #110 | |
-| `MenusController#show` | 24,7 | (em andamento) | #111 | |
+| `MenuCatalog#widget_menu_at` | 36,9 | 10,7 | #110 | A decisão de qual refeição mostrar foi para o novo widget_meal_at (18,8), com return antecipado, valores padrão no lugar de atribuições repetidas e o novo meal_starts_at no lugar do SERVING_WINDOWS.fetch(...).first repetido |
+| `MenusController#show` | 24,7 | 13,2 | #111 | O carregamento de @menus e @current_meal_key foi para o novo método privado load_menus (12,7) |
 | `AccessPointsController#create` | 29,8 | 12,9 | #112 | Extração da validação e da troca de catraca em métodos privados |
 | `create` dos logins de admin, operador e estudante | 25,0 | 8,5 | #113 | |
 | `StudentSessionsController#newacc` | 21,5 | 16,0 | #114 | |
@@ -48,7 +48,7 @@ Cobertura total: **96,39%**.
 | `admin_sessions_controller.rb` | 100% |
 | `application_controller.rb` | 100% |
 | `home_controller.rb` | 100% |
-| `menus_controller.rb` | 88,2% |
+| `menus_controller.rb` | 100% |
 | `operator_sessions_controller.rb` | 100% |
 | `recharges_controller.rb` | 100% |
 | `restaurants_controller.rb` | 100% |
@@ -58,7 +58,7 @@ Cobertura total: **96,39%**.
 | `turnstiles_controller.rb` | 100% |
 | `account.rb` | 100% |
 | `credit_card.rb` | 100% |
-| `menu_catalog.rb` | 71,8% |
+| `menu_catalog.rb` | 97,4% |
 | `recharge.rb` | 100% |
 | `restaurant.rb` | 100% |
 | `student.rb` | 100% |
