@@ -30,7 +30,7 @@ Medida com a nota de complexidade de cada método no RubyCritic (flog, baseada e
 | `RestaurantsController#create` e `TurnstilesController#create` | 19,7 | 6,8 | #115 | Idem |
 | `MenuCatalog#widget_menu_at` | 36,9 | (em andamento) | #110 | |
 | `MenusController#show` | 24,7 | (em andamento) | #111 | |
-| `AccessPointsController#create` | 29,8 | (em andamento) | #112 | |
+| `AccessPointsController#create` | 29,8 | 12,9 | #112 | Extração da validação e da troca de catraca em métodos privados |
 | `create` dos logins de admin, operador e estudante | 25,0 | (em andamento) | #113 | |
 | `StudentSessionsController#newacc` | 21,5 | (em andamento) | #114 | |
 
