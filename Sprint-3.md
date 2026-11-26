@@ -25,6 +25,7 @@ Medida com a nota de complexidade de cada método no RubyCritic (flog, baseada e
 | `StatementsController#show` | 18,0 | 7,8 | #109 | A consulta dos lançamentos foi para `filtered_transactions` |
 | `AccessControlController#check` | 16,4 | 13,8 | #131 | A regra de cobrar a refeição foi para `Student#pay_meal`, usada também pelo Terminal de Validação |
 | `StatementsController#filtered_transactions` | 17,2 | 12,8 | #75 | Com os filtros novos o método subiu para 17,2; os filtros passaram a ser lidos uma vez só |
+| `Shift#must_not_overlap_another_shift` | 27,9 | 7,2 | #152 | A busca dos outros turnos foi para `other_shifts` e a comparação dos horários para `overlaps?` |
 | `RestaurantsController#update` e `TurnstilesController#update` | 20,1 | 7,1 | #115 | Retiradas as respostas em JSON geradas pelo scaffold, que o sistema não usa |
 | `RestaurantsController#destroy` e `TurnstilesController#destroy` | 20,0 | 5,0 | #115 | Idem |
 | `RestaurantsController#create` e `TurnstilesController#create` | 19,7 | 6,8 | #115 | Idem |
