@@ -229,7 +229,7 @@ bundle exec rdoc -C app
 | :--- | :---: | :---: | :---: |
 | Sprint 1 | — | — | — |
 | Sprint 2 | 29 | 21 | 72% |
-| Sprint 3 | 22 | ⟨ ⟩ | ⟨ ⟩ |
+| Sprint 3 | 22 | 10 | 45,5% |
 
 Os pontos vêm do número entre colchetes no título de cada issue de feature. As tarefas de refatoração, documentação, testes e bugs não têm pontos, e o foco desta sprint foi justamente refatoração e documentação.
 
@@ -254,9 +254,7 @@ Os 22 pontos planejados somam as 4 features que vieram da Sprint 2 (8 pontos), a
 | timeframe_removal | #53 | 1 | Bônus | ⟨ ⟩ |
 | timeframe_settings | #54 | 2 | Bônus | ⟨ ⟩ |
 | turnstile_mode | #57 | 1 | Bônus | ⟨ ⟩ |
-| **Total** | | **22** | | **⟨ ⟩** |
-
-<!-- Hoje, na sprint-3: #50 (1) + #38 (2) + #39 (3) + #92 (1) + #131 (1) = 8 pontos (36%). Com o PR #160 (#36 e #37): 10 pontos (45%). O #75 (filtros do extrato) vale 0 pontos. -->
+| **Total** | | **22** | | **10** |
 
 ## 11. Uso de IA
 
