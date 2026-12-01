@@ -1,13 +1,5 @@
 # Sprint 3 — Refatoração e documentação
 
-<!--
-MODELO DA WIKI. Antes de publicar:
-1. Rode os comandos da seção 9 na versão final da sprint-3.
-2. Troque cada ⟨ ⟩ pelo valor medido.
-3. Apague este comentário.
-Os valores de "Antes" já são definitivos: foram medidos no código da Sprint 2 (main, 39e428d).
--->
-
 ## 1. Integrantes e papéis
 
 | Integrante | Matrícula | Papel na Sprint 3 |
