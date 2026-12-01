@@ -24,12 +24,10 @@ O foco da sprint foi refatorar e documentar o código já entregue, seguindo o C
 
 | # | Critério | Ferramenta | Meta | Resultado | Onde está |
 | :---: | :--- | :--- | :--- | :---: | :--- |
-| 1 | ABC Score por método | RubyCritic (Flog) e RuboCop (`Metrics/AbcSize`) | < 20; métodos próximos de 20 também revistos | ✅ Maior Flog: ⟨ ⟩; maior ABC: ⟨ ⟩ | Seções 3 e 4 |
-| 2 | Cobertura dos testes (RSpec) | SimpleCov | > 90% em cada controller e model do grupo | ✅ Total ⟨ ⟩; menor arquivo: ⟨ ⟩ | Seção 5 |
-| 3 | Happy path e sad path | Cucumber e RSpec | Todo caso de teste com os dois caminhos; features já definidas não alteradas | ✅ Todas as features ativas com cenário positivo e negativo (o sad path do widget do cardápio está no RSpec); features alteradas só no idioma | Seção 6 |
-| 4 | Documentação do código | RDoc | Todo método com descrição, argumentos, retorno e efeitos colaterais | ✅ ⟨ ⟩% documentado | Seção 7 |
-
-<!-- A coluna "Resultado" é o resumo de cada critério, tirado das seções indicadas. Se algum critério não for cumprido, troque o ✅ por ⚠️ e explique na seção. -->
+| 1 | ABC Score por método | RubyCritic (Flog) e RuboCop (`Metrics/AbcSize`) | < 20; métodos próximos de 20 também revistos | Maior Flog: ⟨ ⟩; maior ABC: ⟨ ⟩ | Seções 3 e 4 |
+| 2 | Cobertura dos testes (RSpec) | SimpleCov | > 90% em cada controller e model do grupo | Total ⟨ ⟩; menor arquivo: ⟨ ⟩ | Seção 5 |
+| 3 | Happy path e sad path | Cucumber e RSpec | Todo caso de teste com os dois caminhos; features já definidas não alteradas | Todas as features ativas com cenário positivo e negativo (o sad path do widget do cardápio está no RSpec); features alteradas só no idioma | Seção 6 |
+| 4 | Documentação do código | RDoc | Todo método com descrição, argumentos, retorno e efeitos colaterais | ⟨ ⟩% documentado | Seção 7 |
 
 > **Nota sobre o critério 3:** o enunciado pede que as features já definidas não sejam alteradas. Elas só foram traduzidas para o português, a pedido da professora, sem mudar cenários, passos nem comportamento (seção 6.2).
 
@@ -239,12 +237,12 @@ Os 22 pontos planejados somam as 4 features que vieram da Sprint 2 (8 pontos), a
 
 | Feature | Issue | Pontos | Origem | Situação |
 | :--- | :---: | :---: | :--- | :--- |
-| shift_edit | #50 | 1 | Sprint 2 | ✅ Entregue (#148) |
-| history_global | #38 | 2 | Sprint 2 | ✅ Entregue (#150) |
-| history_global_export | #39 | 3 | Sprint 2 | ✅ Entregue (#153) |
+| shift_edit | #50 | 1 | Sprint 2 | Entregue (#148) |
+| history_global | #38 | 2 | Sprint 2 | Entregue (#150) |
+| history_global_export | #39 | 3 | Sprint 2 | Entregue (#153) |
 | history_turnstile | #42 | 2 | Sprint 2 | ⟨ ⟩ |
-| landing_page | #92 | 1 | Nova | ✅ Entregue (#104) |
-| validation_terminal | #131 | 1 | Nova | ✅ Entregue (#134) |
+| landing_page | #92 | 1 | Nova | Entregue (#104) |
+| validation_terminal | #131 | 1 | Nova | Entregue (#134) |
 | Terminal com modo FastPass | #132 | 1 | Nova | ⟨ ⟩ |
 | fastpass_quota | #36 | 1 | Bônus | ⟨ ⟩ |
 | fastpass_status | #37 | 1 | Bônus | ⟨ ⟩ |
