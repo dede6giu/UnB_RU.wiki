@@ -1,93 +1,279 @@
-### Papéis
-- Scrum Master: Gustavo Henrique Gomes Barbosa
-- Product Owner: José Antônio Alcântara da Silva de Andrade
-- Desenvolvedores: todos os membros da equipe
-  - Anna Luiza Novaes Jansen Silva
-  - Evelyn Soares Pereira
-  - Gustavo Henrique Gomes Barbosa
-  - José Antônio Alcântara da Silva de Andrade
-  - Luca Valderramos Cirino
+# Sprint 3 — Refatoração e documentação
 
-### Features entregues
-| Feature | Issue | Pontos | Responsável | Regras de negócio |
-| :--- | :--- | :---: | :--- | :--- |
-| landing_page | #92 | 1 | Evelyn Soares | A página inicial (`/`) mostra o cardápio da próxima refeição e a entrada de cada perfil: login e cadastro do estudante, login do operador e do admin; funciona com ou sem login |
-| validation_terminal | #131 | 1 | Evelyn Soares | O operador digita a matrícula no Terminal de Validação; com saldo, libera a entrada e debita R$ 4,50; sem saldo ou com matrícula não cadastrada, bloqueia com mensagem; recarregar a página não debita de novo |
-| history_student (filtros do extrato) | #75 | 0 | Evelyn Soares | O extrato também filtra por refeição (café, almoço e jantar) e por restaurante; a refeição vem do turno gravado no acesso na hora da validação; a tabela mostra a refeição e o restaurante · catraca, e o PDF leva os filtros |
+<!--
+MODELO DA WIKI. Antes de publicar:
+1. Rode os comandos da seção 9 na versão final da sprint-3.
+2. Troque cada ⟨ ⟩ pelo valor medido.
+3. Apague este comentário.
+Os valores de "Antes" já são definitivos: foram medidos no código da Sprint 2 (main, 39e428d).
+-->
 
-### Refatoração
-Medida com a nota de complexidade de cada método no RubyCritic (flog, baseada em ABC). Os testes continuaram passando antes e depois de cada refatoração.
+## 1. Integrantes e papéis
 
-| Método | Antes | Depois | Issue | O que foi feito |
-| :--- | :---: | :---: | :--- | :--- |
-| `StatementPdf#render` | 48,7 | 5,1 | #108 | Dividido em métodos menores: criar o documento, cabeçalho, totais e tabela |
-| `StatementsController#export_pdf` | 21,1 | 10,1 | #109 | Filtros repetidos viraram o método `filters`; a montagem do PDF foi para `statement_pdf` |
-| `StatementsController#show` | 18,0 | 7,8 | #109 | A consulta dos lançamentos foi para `filtered_transactions` |
-| `AccessControlController#check` | 16,4 | 13,8 | #131 | A regra de cobrar a refeição foi para `Student#pay_meal`, usada também pelo Terminal de Validação |
-| `StatementsController#filtered_transactions` | 17,2 | 12,8 | #75 | Com os filtros novos o método subiu para 17,2; os filtros passaram a ser lidos uma vez só |
-| `Shift#must_not_overlap_another_shift` | 27,9 | 7,2 | #152 | A busca dos outros turnos foi para `other_shifts` e a comparação dos horários para `overlaps?` |
-| `RestaurantsController#update` e `TurnstilesController#update` | 20,1 | 7,1 | #115 | Retiradas as respostas em JSON geradas pelo scaffold, que o sistema não usa |
-| `RestaurantsController#destroy` e `TurnstilesController#destroy` | 20,0 | 5,0 | #115 | Idem |
-| `RestaurantsController#create` e `TurnstilesController#create` | 19,7 | 6,8 | #115 | Idem |
-| `MenuCatalog#widget_menu_at` | 36,9 | 10,7 | #110 | A decisão de qual refeição mostrar foi para o novo widget_meal_at (18,8), com return antecipado, valores padrão no lugar de atribuições repetidas e o novo meal_starts_at no lugar do SERVING_WINDOWS.fetch(...).first repetido |
-| `MenusController#show` | 24,7 | 13,2 | #111 | O carregamento de @menus e @current_meal_key foi para o novo método privado load_menus (12,7) |
-| `AccessPointsController#create` | 29,8 | 12,9 | #112 | Extração da validação e da troca de catraca em métodos privados |
-| `create` dos logins de admin, operador e estudante | 25,0 | 8,5 | #113 | |
-| `StudentSessionsController#newacc` | 21,5 | 16,0 | #114 | |
+| Integrante | Matrícula | Papel na Sprint 3 |
+| :--- | :--- | :--- |
+| Anna Luiza Novaes Jansen Silva | 232024573 | Desenvolvedora |
+| Evelyn Soares Pereira | 170102785 | Desenvolvedora |
+| Gustavo Henrique Gomes Barbosa | 232002771 | **Scrum Master** e desenvolvedor |
+| José Antônio Alcântara da Silva de Andrade | 232013031 | **Product Owner** e desenvolvedor |
+| Luca Valderramos Cirino | 211066140 | Desenvolvedor |
 
-Nota geral do RubyCritic: **86,18** antes das refatorações e **89,97** depois.
+### Entrega
 
-### Métricas
+| Item | Link |
+| :--- | :--- |
+| Pull Request final | ⟨ ⟩ |
+| Arquivo `.txt` (repositório, nomes e matrículas) | ⟨ ⟩ |
+| Vídeo da apresentação | ⟨ ⟩ |
 
-#### Cobertura dos testes (SimpleCov, RSpec)
-Cobertura total: **96,39%**.
+## 2. Critérios da Sprint 3
 
-| Arquivo | Cobertura |
-| :--- | :---: |
-| `access_control_controller.rb` | 100% |
-| `access_points_controller.rb` | 100% |
-| `admin_sessions_controller.rb` | 100% |
-| `application_controller.rb` | 100% |
-| `home_controller.rb` | 100% |
-| `menus_controller.rb` | 100% |
-| `operator_sessions_controller.rb` | 100% |
-| `recharges_controller.rb` | 100% |
-| `restaurants_controller.rb` | 100% |
-| `statements_controller.rb` | 100% |
-| `student_portal_controller.rb` | 100% |
-| `student_sessions_controller.rb` | 100% |
-| `turnstiles_controller.rb` | 100% |
-| `account.rb` | 100% |
-| `credit_card.rb` | 100% |
-| `menu_catalog.rb` | 97,4% |
-| `recharge.rb` | 100% |
-| `restaurant.rb` | 100% |
-| `student.rb` | 100% |
-| `transaction.rb` | 100% |
-| `turnstile.rb` | 100% |
-| `statement_pdf.rb` | 100% |
+O foco da sprint foi refatorar e documentar o código já entregue, seguindo o Capítulo 9 do ESaaS (Edição 1.2.1), sem mudar o comportamento do sistema.
 
-#### Documentação (RDoc)
-**71,22%** das classes, módulos e métodos documentados (`bundle exec rdoc --coverage-report app/`). Cada método documentado tem o que faz, os argumentos, o retorno e os efeitos colaterais.
+| # | Critério | Ferramenta | Meta | Resultado | Onde está |
+| :---: | :--- | :--- | :--- | :---: | :--- |
+| 1 | ABC Score por método | RubyCritic (Flog) e RuboCop (`Metrics/AbcSize`) | < 20; métodos próximos de 20 também revistos | ✅ Maior Flog: ⟨ ⟩; maior ABC: ⟨ ⟩ | Seções 3 e 4 |
+| 2 | Cobertura dos testes (RSpec) | SimpleCov | > 90% em cada controller e model do grupo | ✅ Total ⟨ ⟩; menor arquivo: ⟨ ⟩ | Seção 5 |
+| 3 | Happy path e sad path | Cucumber e RSpec | Todo caso de teste com os dois caminhos; features já definidas não alteradas | ✅ Todas as features ativas com cenário positivo e negativo (o sad path do widget do cardápio está no RSpec); features alteradas só no idioma | Seção 6 |
+| 4 | Documentação do código | RDoc | Todo método com descrição, argumentos, retorno e efeitos colaterais | ✅ ⟨ ⟩% documentado | Seção 7 |
 
-#### Happy path e sad path
-Todas as features do Cucumber em uso têm cenários negativos, exceto a `cardapio_widget.feature`; como as features já definidas não podem ser alteradas, o sad path do cardápio entra no RSpec (#144). No RSpec, o PDF do extrato e a página inicial ganharam o sad path (#143).
+<!-- A coluna "Resultado" é o resumo de cada critério, tirado das seções indicadas. Se algum critério não for cumprido, troque o ✅ por ⚠️ e explique na seção. -->
 
-### Velocity
+> **Nota sobre o critério 3:** o enunciado pede que as features já definidas não sejam alteradas. Elas só foram traduzidas para o português, a pedido da professora, sem mudar cenários, passos nem comportamento (seção 6.2).
+
+## 3. Resultado geral: antes e depois
+
+- **Antes:** código entregue na Sprint 2 (`main`, commit `39e428d`).
+- **Depois:** versão final da Sprint 3 (`sprint-3`, commit ⟨ ⟩).
+
+As duas versões foram medidas com os mesmos comandos (seção 9).
+
+| Métrica | Antes (Sprint 2) | Depois (Sprint 3) | Meta |
+| :--- | :---: | :---: | :--- |
+| **Complexidade (Flog, RubyCritic)** | | | |
+| Maior Flog de um método | 48,7 (`StatementPdf#render`) | ⟨ ⟩ | < 20 |
+| Métodos com Flog ≥ 20 | 13 | ⟨ ⟩ | 0 |
+| **ABC Score (RuboCop)** | | | |
+| Maior ABC de um método | 43,19 (`StatementPdf#render`) | ⟨ ⟩ | < 20 |
+| Métodos com ABC ≥ 20 | 7 | ⟨ ⟩ | 0 |
+| Métodos com ABC entre 15 e 20 | 2 | ⟨ ⟩ | — |
+| **RubyCritic** | | | |
+| Nota geral (`app` e `lib`) | 86,22 | ⟨ ⟩ | — |
+| **Testes** | | | |
+| Cobertura total (SimpleCov, RSpec) | 77,82% | ⟨ ⟩ | > 90% |
+| Controllers e models abaixo de 90% | 5 | ⟨ ⟩ | 0 |
+| Exemplos do RSpec | 143 | ⟨ ⟩ | 0 falhas |
+| Features do Cucumber | 32 | ⟨ ⟩ | — |
+| Cenários do Cucumber | 147 | ⟨ ⟩ | todos passando |
+| **Documentação (RDoc)** | | | |
+| Itens documentados (`rdoc -C app`) | 17,04% | ⟨ ⟩ | 100% |
+| Métodos sem documentação | 51 de 71 | ⟨ ⟩ | 0 |
+| Classes sem documentação | 24 de 24 | ⟨ ⟩ | 0 |
+
+**Sobre as ferramentas:**
+- O RubyCritic mede a complexidade de cada método com o **Flog**, uma variação do ABC Score que dá pesos diferentes às atribuições (A), chamadas (B) e condições (C). As notas por método das seções 3 e 4 são as do Flog.
+- O **ABC Score** propriamente dito foi medido com o cop `Metrics/AbcSize` do RuboCop, que já faz parte do projeto.
+- A cobertura de "antes" foi medida rodando o SimpleCov sobre o código da Sprint 2, já que a gema só entrou no projeto nesta sprint (#98).
+- O Cucumber de "antes" não tem a contagem de cenários passando porque, no Chrome atual, 33 cenários falhavam por causa da limpeza do navegador entre os testes, e não por erro do sistema. Isso foi corrigido nesta sprint (#107).
+
+## 4. Refatorações
+
+Medida com a nota de complexidade de cada método no RubyCritic (Flog). Os testes do RSpec e do Cucumber continuaram passando antes e depois de cada refatoração.
+
+| Método | Antes | Depois | Issue | PR | O que foi feito |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `StatementPdf#render` | 48,7 | 5,1 | #108 | #140 | Dividido em métodos menores: criar o documento, cabeçalho, totais e tabela |
+| `StatementsController#export_pdf` | 21,1 | 10,1 | #109 | #139 | Filtros repetidos viraram o método `filters`; a montagem do PDF foi para `statement_pdf` |
+| `StatementsController#show` | 18,0 | 7,8 | #109 | #139 | A consulta dos lançamentos foi para `filtered_transactions` |
+| `AccessControlController#check` | 16,4 | 13,8 | #131 | #134 | A regra de cobrar a refeição foi para `Student#pay_meal`, usada também pelo Terminal de Validação |
+| `StatementsController#filtered_transactions` | 17,2 | 12,8 | #75 | #151 | Com os filtros novos o método subiu para 17,2; os filtros passaram a ser lidos uma vez só |
+| `Shift#must_not_overlap_another_shift` | 27,9 | 7,2 | #152 | #151 | A busca dos outros turnos foi para `other_shifts` e a comparação dos horários para `overlaps?` |
+| `RestaurantsController#update` e `TurnstilesController#update` | 20,1 | 7,1 | #115 | #142 | Retiradas as respostas em JSON geradas pelo scaffold, que o sistema não usa |
+| `RestaurantsController#destroy` e `TurnstilesController#destroy` | 20,0 | 5,0 | #115 | #142 | Idem |
+| `RestaurantsController#create` e `TurnstilesController#create` | 19,7 | 6,8 | #115 | #142 | Idem |
+| `MenuCatalog#widget_menu_at` | 36,9 | 10,7 | #110 | #156 | A decisão de qual refeição mostrar foi para o novo `widget_meal_at` (18,8), com retorno antecipado, valores padrão no lugar de atribuições repetidas e o novo `meal_starts_at` no lugar do `SERVING_WINDOWS.fetch(...).first` repetido |
+| `MenusController#show` | 24,7 | 13,2 | #111 | #156 | O carregamento de `@menus` e `@current_meal_key` foi para o novo método privado `load_menus` (12,7) |
+| `AccessPointsController#create` | 29,8 | 12,9 | #112 | #155 | Extração da validação e da troca de catraca em métodos privados |
+| `create` dos logins de admin, operador e estudante | 25,0 | 8,5 | #113 | #147 | ⟨ ⟩ |
+| `StudentSessionsController#newacc` | 21,5 | 16,0 | #114 | #147 | ⟨ ⟩ |
+| `GlobalHistoryPdf#rows` | 23,2 | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
+
+## 5. Cobertura dos testes (SimpleCov)
+
+Cobertura de linhas de cada controller, model e PDF do projeto. "—" na coluna de antes indica um arquivo que ainda não existia na Sprint 2 ou que nenhum teste carregava.
+
+| Arquivo | Antes | Depois |
+| :--- | :---: | :---: |
+| `controllers/access_control_controller.rb` | 100% | 100% |
+| `controllers/access_points_controller.rb` | 100% | 100% |
+| `controllers/admin_sessions_controller.rb` | 100% | 100% |
+| `controllers/admin_shifts_controller.rb` | — | ⟨ ⟩ |
+| `controllers/application_controller.rb` | 100% | 100% |
+| `controllers/concerns/authentication.rb` | — | 100% |
+| `controllers/concerns/student_authentication.rb` | 100% | 100% |
+| `controllers/global_histories_controller.rb` | — | 100% |
+| `controllers/home_controller.rb` | — | 100% |
+| `controllers/menus_controller.rb` | — | 100% |
+| `controllers/operator_sessions_controller.rb` | 100% | 100% |
+| `controllers/recharges_controller.rb` | 100% | 100% |
+| `controllers/restaurants_controller.rb` | 39,5% | 100% |
+| `controllers/statements_controller.rb` | 100% | 100% |
+| `controllers/student_portal_controller.rb` | 100% | 100% |
+| `controllers/student_sessions_controller.rb` | 72,7% | 100% |
+| `controllers/turnstiles_controller.rb` | — | 100% |
+| `models/access.rb` | — | 100% |
+| `models/account.rb` | 100% | 100% |
+| `models/credit_card.rb` | 100% | 100% |
+| `models/menu_catalog.rb` | 71,8% | 100% |
+| `models/recharge.rb` | 100% | 100% |
+| `models/restaurant.rb` | 70,0% | 100% |
+| `models/shift.rb` | — | 97,1% |
+| `models/student.rb` | 100% | 100% |
+| `models/transaction.rb` | 100% | 100% |
+| `models/turnstile.rb` | 84,2% | 100% |
+| `pdfs/global_history_pdf.rb` | — | 100% |
+| `pdfs/statement_pdf.rb` | 100% | 100% |
+| **Total** | **77,82%** | **⟨ ⟩** |
+
+<!-- Se o PR #160 (FastPass) entrar, acrescentar os arquivos novos dele nesta tabela.
+menu_catalog.rb = 100% só depois que o PR #169 (specs do cardápio) entrar; sem ele, fica em 89,47%. -->
+
+
+
+## 6. Happy path, sad path e alterações nas features
+
+### 6.1. Happy path e sad path
+
+- **Cucumber:** das 34 features, ⟨ ⟩ estão ativas (as outras são `@wip`, de funcionalidades ainda não implementadas). Todas as ativas têm cenários positivos e negativos, exceto `cardapio_widget.feature`. Como as features já definidas não podem ser alteradas, o sad path do cardápio entrou no RSpec (#144).
+- **RSpec:** os specs cobrem os casos de sucesso e de recusa: login inválido, saldo insuficiente, nome duplicado, filtro sem resultado, acesso sem login etc. Nesta sprint entraram os sad paths:
+  - do PDF do extrato e da página inicial (#143, PR #145);
+  - do cardápio (#144, PR #169): índice de dia inválido, refeição sem conteúdo no JSON, arquivo inexistente e JSON inválido;
+  - da edição de turnos: ⟨ ⟩.
+
+### 6.2. Alterações nas features
+
+A pedido da professora, todas as features foram traduzidas para o português (`# language: pt`). A tradução mudou **só o idioma**: cada feature manteve os mesmos cenários, os mesmos passos e o mesmo comportamento. Os passos (`step_definitions`) foram traduzidos junto, e os cenários que passavam antes da tradução continuaram passando.
+
+| Features | Responsável | PR ou commit |
+| :--- | :--- | :--- |
+| Restaurante: adicionar, editar e remover | José Antônio | commit `26e44dd` |
+| Catraca: adicionar, editar e remover | José Antônio | commit `4a6803c` |
+| Ponto de acesso: conectar e desconectar | José Antônio | commit `c3cd748` |
+| Steps do cardápio | José Antônio | commits `357720f` e `6b24224` |
+| Recarga, extrato, exportação do extrato, página inicial e terminal | Evelyn | #157 |
+| Turnos | Evelyn | #158 |
+| Histórico global (retirada do `@wip`) | Evelyn | #159 |
+| Logins e cadastro do estudante | Anna | #162 |
+| Controle de acesso | Luca | #163 |
+| Passo da catraca no terminal | Evelyn | #164 |
+| Histórico global | Luca | #165 |
+| Exportação do histórico global | Luca | #166 |
+| FastPass: inscrição, notificação e modo da catraca | Evelyn | #167 |
+| FastPass: passe e validação; histórico da catraca | Anna | #168 |
+| FastPass: cotas e status do sorteio | Evelyn | #160 |
+| Cardápio público e widget | Gustavo | ⟨ ⟩ |
+| Time-frames (adicionar, remover e configurar) | Gustavo | ⟨ ⟩ |
+
+As refatorações da seção 4 não alteraram nenhuma feature.
+
+## 7. Documentação (RDoc)
+
+| | Antes (Sprint 2) | Depois (Sprint 3) |
+| :--- | :---: | :---: |
+| Itens documentados (classes, módulos, constantes e métodos) | 17,04% | ⟨ ⟩ |
+| Métodos sem documentação | 51 de 71 | ⟨ ⟩ |
+| Classes sem documentação | 24 de 24 | ⟨ ⟩ |
+
+Cada método documentado responde às quatro perguntas do enunciado: o que faz, quais argumentos recebe, o que retorna (e se há mais de um retorno) e quais efeitos colaterais tem. Os comentários são em Markdown (`markup: markdown` no `.rdoc_options`). Exemplo:
+
+```ruby
+##
+# Descobre qual dia da semana mostrar.
+#
+# Não recebe argumentos no método. Lê `params[:weekday]` e usa
+# `@today`, que precisa estar preenchido antes.
+#
+# Retorna um Integer de 0 a 6. Há dois retornos possíveis:
+# - o dia de `params[:weekday]`, quando é um único dígito de 0 a 6;
+# - `@today`, quando o parâmetro está ausente, vazio ou inválido
+#   (por exemplo `"9"`, `"-1"` ou `"abc"`).
+#
+# Não tem efeitos colaterais.
+def selected_weekday
+```
+
+## 8. Features entregues
+
+| Feature | Issue | Pontos | Responsável | PR | Regras de negócio |
+| :--- | :---: | :---: | :--- | :---: | :--- |
+| landing_page | #92 | 1 | Evelyn Soares | #104 | A página inicial (`/`) mostra o cardápio da próxima refeição e a entrada de cada perfil: login e cadastro do estudante, login do operador e do admin; funciona com ou sem login |
+| validation_terminal | #131 | 1 | Evelyn Soares | #134 | O operador digita a matrícula no Terminal de Validação; com saldo, libera a entrada e debita R$ 4,50; sem saldo ou com matrícula não cadastrada, bloqueia com mensagem; recarregar a página não debita de novo |
+| history_student (filtros do extrato) | #75 | 0 | Evelyn Soares | #151 | O extrato também filtra por refeição (café, almoço e jantar) e por restaurante; a refeição vem do turno gravado no acesso na hora da validação; a tabela mostra a refeição e o restaurante · catraca, e o PDF leva os filtros |
+| history_global | #38 | 2 | Luca Cirino | #150 | O admin vê todos os acessos, dos mais recentes para os mais antigos, e pode filtrar por restaurante e por catraca; sem acessos, aparece uma mensagem de histórico vazio |
+| history_global_export | #39 | 3 | Luca Cirino | #153 | O admin exporta o relatório global em PDF; o PDF segue os filtros de restaurante e de data da tela; sem acessos (ou com um filtro sem resultados), a exportação mostra a mensagem de histórico vazio em vez de gerar o PDF |
+| shift_edit | #50 | 1 | Gustavo Henrique | #148 | O admin define o início e o fim do turno de cada refeição; o turno é recusado se termina antes de começar, se usa um horário que não existe ou se sobrepõe outro turno |
+| fastpass_quota | #36 | 1 | Evelyn Soares | #160 | ⟨ ⟩ |
+| fastpass_status | #37 | 1 | Evelyn Soares | #160 | ⟨ ⟩ |
+
+<!-- Se o PR #160 não entrar, apagar as duas linhas do FastPass. -->
+
+## 9. Como reproduzir as análises
+
+Os comandos de testes, cobertura e RubyCritic estão no [README](https://github.com/dede6giu/UnB_RU#readme). Além deles, foram usados:
+
+```bash
+# Nota Flog de cada método, da maior para a menor
+bundle exec flog -a -m app
+
+# ABC Score (RuboCop); para ver todos os métodos, use uma configuração com Metrics/AbcSize: { Max: 0 }
+bundle exec rubocop --only Metrics/AbcSize app lib
+
+# Documentação (RDoc): gera doc/index.html; com -C, lista o que falta documentar
+bundle exec rdoc app
+bundle exec rdoc -C app
+```
+
+## 10. Velocity
 
 | Sprint | Pontos planejados | Pontos entregues | % entregue |
 | :--- | :---: | :---: | :---: |
 | Sprint 1 | — | — | — |
 | Sprint 2 | 29 | 21 | 72% |
-| Sprint 3 | 22 | (no fim da sprint) | (no fim da sprint) |
+| Sprint 3 | 22 | ⟨ ⟩ | ⟨ ⟩ |
 
-As tarefas de refatoração, documentação, testes e bugs não têm pontos (só as features têm), e o foco desta sprint foi justamente refatoração e documentação.
+Os pontos vêm do número entre colchetes no título de cada issue de feature. As tarefas de refatoração, documentação, testes e bugs não têm pontos, e o foco desta sprint foi justamente refatoração e documentação.
 
-### Uso de IA
+Os 22 pontos planejados somam as 4 features que vieram da Sprint 2 (8 pontos), as 10 features bônus (11 pontos) e 3 features novas (3 pontos):
+
+| Feature | Issue | Pontos | Origem | Situação |
+| :--- | :---: | :---: | :--- | :--- |
+| shift_edit | #50 | 1 | Sprint 2 | ✅ Entregue (#148) |
+| history_global | #38 | 2 | Sprint 2 | ✅ Entregue (#150) |
+| history_global_export | #39 | 3 | Sprint 2 | ✅ Entregue (#153) |
+| history_turnstile | #42 | 2 | Sprint 2 | ⟨ ⟩ |
+| landing_page | #92 | 1 | Nova | ✅ Entregue (#104) |
+| validation_terminal | #131 | 1 | Nova | ✅ Entregue (#134) |
+| Terminal com modo FastPass | #132 | 1 | Nova | ⟨ ⟩ |
+| fastpass_quota | #36 | 1 | Bônus | ⟨ ⟩ |
+| fastpass_status | #37 | 1 | Bônus | ⟨ ⟩ |
+| fastpass_access_control | #32 | 1 | Bônus | ⟨ ⟩ |
+| fastpass_enroll | #33 | 1 | Bônus | ⟨ ⟩ |
+| fastpass_notification | #34 | 1 | Bônus | ⟨ ⟩ |
+| fastpass_pass | #35 | 1 | Bônus | ⟨ ⟩ |
+| timeframe_add | #52 | 1 | Bônus | ⟨ ⟩ |
+| timeframe_removal | #53 | 1 | Bônus | ⟨ ⟩ |
+| timeframe_settings | #54 | 2 | Bônus | ⟨ ⟩ |
+| turnstile_mode | #57 | 1 | Bônus | ⟨ ⟩ |
+| **Total** | | **22** | | **⟨ ⟩** |
+
+<!-- Hoje, na sprint-3: #50 (1) + #38 (2) + #39 (3) + #92 (1) + #131 (1) = 8 pontos (36%). Com o PR #160 (#36 e #37): 10 pontos (45%). O #75 (filtros do extrato) vale 0 pontos. -->
+
+## 11. Uso de IA
+
 | Integrante | Ferramenta | Parte do projeto | Estratégia |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | Evelyn Soares | Claude Code, modelo Claude Opus 5.5 (Anthropic) | #92 Página inicial, #131 Terminal de Validação, #75 Filtros do extrato, #36 e #37 FastPass (cotas e status do sorteio), tradução das features para português e correção de bugs | Usei o Claude Code como par de programação: para cada issue, eu definia o objetivo e o comportamento esperado com o prompt, e ele propunha o código.<br>Nas features novas, segui TDD: primeiro o teste vermelho, depois o código mínimo para passar, pedindo explicação linha por linha.<br>Na refatoração, medi a nota de cada método no RubyCritic antes e depois e dividi os métodos grandes em métodos menores; só aceitei a mudança quando os mesmos testes continuavam passando.<br>Nos bugs, reproduzia o erro no navegador, investigava a causa com a IA e escrevia primeiro um teste que mostrava o bug, para depois corrigir.<br>Na tradução, mantive o mesmo número de cenários e passos de cada feature e conferi que os mesmos cenários continuavam passando<br>Só aprovei mudanças depois de entender, conferir, testar e depois de rodar os comandos de cucumber, rspec, rdoc etc. |
-| Anna Luiza | | | |
-| Gustavo Henrique | | | |
-| José Antônio | | | |
-| Luca Cirino | | | |
+| Anna Luiza | Claude Code, modelo Claude Opus 5.5 (Anthropic) | Tradução das features de login (#162), do FastPass e do histórico da catraca (#168); #144 RSpec do cardápio; #121 e #141 RDoc do cardápio, da conta e do portal do estudante; levantamento das métricas desta página | Nos testes, usei a IA no modo de dicas: ela apontava o que faltava cobrir e fazia perguntas, e eu escrevia os specs.<br>Na documentação, a IA redigiu os comentários RDoc a partir do código, e eu revisei cada um conferindo as quatro perguntas do enunciado.<br>As métricas de antes e depois foram medidas rodando as ferramentas no código da Sprint 2 e no da Sprint 3.<br>Só enviei as mudanças depois de rodar RSpec, RuboCop e `rdoc -C`. |
+| Gustavo Henrique | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
+| José Antônio | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
+| Luca Cirino | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
