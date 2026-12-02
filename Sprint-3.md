@@ -24,10 +24,10 @@ O foco da sprint foi refatorar e documentar o código já entregue, seguindo o C
 
 | # | Critério | Ferramenta | Meta | Resultado | Onde está |
 | :---: | :--- | :--- | :--- | :---: | :--- |
-| 1 | ABC Score por método | RubyCritic (Flog) e RuboCop (`Metrics/AbcSize`) | < 20; métodos próximos de 20 também revistos | Maior Flog: ⟨ ⟩; maior ABC: ⟨ ⟩ | Seções 3 e 4 |
-| 2 | Cobertura dos testes (RSpec) | SimpleCov | > 90% em cada controller e model do grupo | Total ⟨ ⟩; menor arquivo: ⟨ ⟩ | Seção 5 |
+| 1 | ABC Score por método | RubyCritic (Flog) e RuboCop (`Metrics/AbcSize`) | < 20; métodos próximos de 20 também revistos | Maior Flog: 18,8; maior ABC: 15,17 | Seções 3 e 4 |
+| 2 | Cobertura dos testes (RSpec) | SimpleCov | > 90% em cada controller e model do grupo | Total 100%; menor arquivo: 100% | Seção 5 |
 | 3 | Happy path e sad path | Cucumber e RSpec | Todo caso de teste com os dois caminhos; features já definidas não alteradas | Todas as features ativas com cenário positivo e negativo (o sad path do widget do cardápio está no RSpec); features alteradas só no idioma | Seção 6 |
-| 4 | Documentação do código | RDoc | Todo método com descrição, argumentos, retorno e efeitos colaterais | ⟨ ⟩% documentado | Seção 7 |
+| 4 | Documentação do código | RDoc | Todo método com descrição, argumentos, retorno e efeitos colaterais | 100% documentado | Seção 7 |
 
 > **Nota sobre o critério 3:** o enunciado pede que as features já definidas não sejam alteradas. Elas só foram traduzidas para o português, a pedido da professora, sem mudar cenários, passos nem comportamento (seção 6.2).
 
@@ -41,24 +41,24 @@ As duas versões foram medidas com os mesmos comandos (seção 9).
 | Métrica | Antes (Sprint 2) | Depois (Sprint 3) | Meta |
 | :--- | :---: | :---: | :--- |
 | **Complexidade (Flog, RubyCritic)** | | | |
-| Maior Flog de um método | 48,7 (`StatementPdf#render`) | ⟨ ⟩ | < 20 |
-| Métodos com Flog ≥ 20 | 13 | ⟨ ⟩ | 0 |
+| Maior Flog de um método | 48,7 (`StatementPdf#render`) | 18,8 (`MenuCatalog#widget_meal_at`) | < 20 |
+| Métodos com Flog ≥ 20 | 13 | 0 | 0 |
 | **ABC Score (RuboCop)** | | | |
-| Maior ABC de um método | 43,19 (`StatementPdf#render`) | ⟨ ⟩ | < 20 |
-| Métodos com ABC ≥ 20 | 7 | ⟨ ⟩ | 0 |
-| Métodos com ABC entre 15 e 20 | 2 | ⟨ ⟩ | — |
+| Maior ABC de um método | 43,19 (`StatementPdf#render`) | 15,17 (`StudentSessionsController#newacc`) | < 20 |
+| Métodos com ABC ≥ 20 | 7 | 0 | 0 |
+| Métodos com ABC entre 15 e 20 | 2 | 1 | — |
 | **RubyCritic** | | | |
-| Nota geral (`app` e `lib`) | 86,22 | ⟨ ⟩ | — |
+| Nota geral (`app` e `lib`) | 86,22 | 88,18 | — |
 | **Testes** | | | |
-| Cobertura total (SimpleCov, RSpec) | 77,82% | ⟨ ⟩ | > 90% |
-| Controllers e models abaixo de 90% | 5 | ⟨ ⟩ | 0 |
-| Exemplos do RSpec | 143 | ⟨ ⟩ | 0 falhas |
-| Features do Cucumber | 32 | ⟨ ⟩ | — |
-| Cenários do Cucumber | 147 | ⟨ ⟩ | todos passando |
+| Cobertura total (SimpleCov, RSpec) | 77,82% | 100% | > 90% |
+| Controllers e models abaixo de 90% | 5 | 0 | 0 |
+| Exemplos do RSpec | 143 | 351 | 0 falhas |
+| Features do Cucumber | 32 | 34 | — |
+| Cenários do Cucumber | 147 | 192 | todos passando |
 | **Documentação (RDoc)** | | | |
-| Itens documentados (`rdoc -C app`) | 17,04% | ⟨ ⟩ | 100% |
-| Métodos sem documentação | 51 de 71 | ⟨ ⟩ | 0 |
-| Classes sem documentação | 24 de 24 | ⟨ ⟩ | 0 |
+| Itens documentados (`rdoc -C app`) | 17,04% | 100% | 100% |
+| Métodos sem documentação | 51 de 71 | 0 de 101 | 0 |
+| Classes sem documentação | 24 de 24 | 0 de 36 | 0 |
 
 **Sobre as ferramentas:**
 - O RubyCritic mede a complexidade de cada método com o **Flog**, uma variação do ABC Score que dá pesos diferentes às atribuições (A), chamadas (B) e condições (C). As notas por método das seções 3 e 4 são as do Flog.
@@ -84,9 +84,9 @@ Medida com a nota de complexidade de cada método no RubyCritic (Flog). Os teste
 | `MenuCatalog#widget_menu_at` | 36,9 | 10,7 | #110 | #156 | A decisão de qual refeição mostrar foi para o novo `widget_meal_at` (18,8), com retorno antecipado, valores padrão no lugar de atribuições repetidas e o novo `meal_starts_at` no lugar do `SERVING_WINDOWS.fetch(...).first` repetido |
 | `MenusController#show` | 24,7 | 13,2 | #111 | #156 | O carregamento de `@menus` e `@current_meal_key` foi para o novo método privado `load_menus` (12,7) |
 | `AccessPointsController#create` | 29,8 | 12,9 | #112 | #155 | Extração da validação e da troca de catraca em métodos privados |
-| `create` dos logins de admin, operador e estudante | 25,0 | 8,5 | #113 | #147 | ⟨ ⟩ |
-| `StudentSessionsController#newacc` | 21,5 | 16,0 | #114 | #147 | ⟨ ⟩ |
-| `GlobalHistoryPdf#rows` | 23,2 | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
+| `create` dos logins de admin, operador e estudante | 25,0 | 8,5 | #113 | #147 | A validação do usuário, a autenticação e a resposta de falha foram para métodos privados (`valid_userid`, `authenticate_*` e `failed_login`) |
+| `StudentSessionsController#newacc` | 21,5 | 16,0 | #114 | #147 | A criação da conta foi para o método privado `create_new_student`, que devolve se salvou e a conta com os erros |
+| `GlobalHistoryPdf#rows` | 23,2 | 10,6 | — | #179 | O cabeçalho virou a constante `HEADERS` e a montagem de cada linha foi para `access_row`, `student_name`, `status_label` e `reason_label` |
 | `CreditCard#expiry_not_in_the_past` | 16,6 | 8,2 | — | #171 | O cálculo do último dia da validade foi para `last_valid_day` |
 | `StatementsController#prepare_page` | 16,1 | 13,1 | — | #171 | Os totais dos cards foram para `prepare_totals` |
 | `StatementPdf#write_header` | 15,9 | 13,5 | — | #171 | A linha dos filtros foi para `filters_line` |
@@ -101,10 +101,13 @@ Cobertura de linhas de cada controller, model e PDF do projeto. "—" na coluna 
 | `controllers/access_control_controller.rb` | 100% | 100% |
 | `controllers/access_points_controller.rb` | 100% | 100% |
 | `controllers/admin_sessions_controller.rb` | 100% | 100% |
-| `controllers/admin_shifts_controller.rb` | — | ⟨ ⟩ |
+| `controllers/admin_shifts_controller.rb` | — | 100% |
 | `controllers/application_controller.rb` | 100% | 100% |
+| `controllers/concerns/admin_authentication.rb` | — | 100% |
 | `controllers/concerns/authentication.rb` | — | 100% |
 | `controllers/concerns/student_authentication.rb` | 100% | 100% |
+| `controllers/fastpass_controller.rb` | — | 100% |
+| `controllers/fastpass_quotas_controller.rb` | — | 100% |
 | `controllers/global_histories_controller.rb` | — | 100% |
 | `controllers/home_controller.rb` | — | 100% |
 | `controllers/menus_controller.rb` | — | 100% |
@@ -118,31 +121,32 @@ Cobertura de linhas de cada controller, model e PDF do projeto. "—" na coluna 
 | `models/access.rb` | — | 100% |
 | `models/account.rb` | 100% | 100% |
 | `models/credit_card.rb` | 100% | 100% |
+| `models/fast_pass_cycle.rb` | — | 100% |
+| `models/fast_pass_enrollment.rb` | — | 100% |
+| `models/fast_pass_raffle.rb` | — | 100% |
+| `models/fast_pass_setting.rb` | — | 100% |
 | `models/menu_catalog.rb` | 71,8% | 100% |
+| `models/notification.rb` | — | 100% |
 | `models/recharge.rb` | 100% | 100% |
 | `models/restaurant.rb` | 70,0% | 100% |
-| `models/shift.rb` | — | 97,1% |
+| `models/shift.rb` | — | 100% |
 | `models/student.rb` | 100% | 100% |
+| `models/timeframe.rb` | — | 100% |
 | `models/transaction.rb` | 100% | 100% |
 | `models/turnstile.rb` | 84,2% | 100% |
 | `pdfs/global_history_pdf.rb` | — | 100% |
 | `pdfs/statement_pdf.rb` | 100% | 100% |
-| **Total** | **77,82%** | **⟨ ⟩** |
-
-<!-- Se o PR #160 (FastPass) entrar, acrescentar os arquivos novos dele nesta tabela.
-menu_catalog.rb = 100% só depois que o PR #169 (specs do cardápio) entrar; sem ele, fica em 89,47%. -->
-
-
+| **Total** | **77,82%** | **100%** |
 
 ## 6. Happy path, sad path e alterações nas features
 
 ### 6.1. Happy path e sad path
 
-- **Cucumber:** das 34 features, ⟨ ⟩ estão ativas (as outras são `@wip`, de funcionalidades ainda não implementadas). Todas as ativas têm cenários positivos e negativos, exceto `cardapio_widget.feature`. Como as features já definidas não podem ser alteradas, o sad path do cardápio entrou no RSpec (#144).
+- **Cucumber:** das 34 features, 25 estão ativas (as outras são `@wip`, de funcionalidades ainda não implementadas). Todas as ativas têm cenários positivos e negativos, exceto `cardapio_widget.feature`. Como as features já definidas não podem ser alteradas, o sad path do cardápio entrou no RSpec (#144).
 - **RSpec:** os specs cobrem os casos de sucesso e de recusa: login inválido, saldo insuficiente, nome duplicado, filtro sem resultado, acesso sem login etc. Nesta sprint entraram os sad paths:
   - do PDF do extrato e da página inicial (#143, PR #145);
   - do cardápio (#144, PR #169): índice de dia inválido, refeição sem conteúdo no JSON, arquivo inexistente e JSON inválido;
-  - da edição de turnos: ⟨ ⟩.
+  - da edição de turnos (PR #176): fim antes do início, sobreposição com outro turno e horário inexistente.
 
 ### 6.2. Alterações nas features
 
@@ -165,8 +169,8 @@ A pedido da professora, todas as features foram traduzidas para o português (`#
 | FastPass: inscrição, notificação e modo da catraca | Evelyn | #167 |
 | FastPass: passe e validação; histórico da catraca | Anna | #168 |
 | FastPass: cotas e status do sorteio | Evelyn | #160 |
-| Cardápio público e widget | Gustavo | ⟨ ⟩ |
-| Time-frames (adicionar, remover e configurar) | Gustavo | ⟨ ⟩ |
+| Cardápio público e widget | Gustavo | #175  |
+| Time-frames (adicionar, remover e configurar) | Anna | #177 |
 
 As refatorações da seção 4 não alteraram nenhuma feature.
 
@@ -174,9 +178,9 @@ As refatorações da seção 4 não alteraram nenhuma feature.
 
 | | Antes (Sprint 2) | Depois (Sprint 3) |
 | :--- | :---: | :---: |
-| Itens documentados (classes, módulos, constantes e métodos) | 17,04% | ⟨ ⟩ |
-| Métodos sem documentação | 51 de 71 | ⟨ ⟩ |
-| Classes sem documentação | 24 de 24 | ⟨ ⟩ |
+| Itens documentados (classes, módulos, constantes e métodos) | 17,04% | 100% (189 de 189) |
+| Métodos sem documentação | 51 de 71 | 0 de 101 |
+| Classes sem documentação | 24 de 24 | 0 de 36 |
 
 Cada método documentado responde às quatro perguntas do enunciado: o que faz, quais argumentos recebe, o que retorna (e se há mais de um retorno) e quais efeitos colaterais tem. Os comentários são em Markdown (`markup: markdown` no `.rdoc_options`). Exemplo:
 
@@ -206,10 +210,8 @@ def selected_weekday
 | history_global | #38 | 2 | Luca Cirino | #150 | O admin vê todos os acessos, dos mais recentes para os mais antigos, e pode filtrar por restaurante e por catraca; sem acessos, aparece uma mensagem de histórico vazio |
 | history_global_export | #39 | 3 | Luca Cirino | #153 | O admin exporta o relatório global em PDF; o PDF segue os filtros de restaurante e de data da tela; sem acessos (ou com um filtro sem resultados), a exportação mostra a mensagem de histórico vazio em vez de gerar o PDF |
 | shift_edit | #50 | 1 | Gustavo Henrique | #148 | O admin define o início e o fim do turno de cada refeição; o turno é recusado se termina antes de começar, se usa um horário que não existe ou se sobrepõe outro turno |
-| fastpass_quota | #36 | 1 | Evelyn Soares | #160 | ⟨ ⟩ |
-| fastpass_status | #37 | 1 | Evelyn Soares | #160 | ⟨ ⟩ |
-
-<!-- Se o PR #160 não entrar, apagar as duas linhas do FastPass. -->
+| fastpass_quota | #36 | 1 | Evelyn Soares | #160 | O admin define quantas vagas de FastPass cada janela do turno oferece e pode voltar às cotas padrão; o sorteio nunca dá mais passes que a cota; cota zero, negativa, não numérica ou acima da capacidade da catraca é recusada |
+| fastpass_status | #37 | 1 | Evelyn Soares | #160 | O estudante vê o estado do FastPass de cada refeição (aberto para o sorteio, com a hora do resultado; pendente de uso; inativo); refeição sem janelas de FastPass aparece como indisponível |
 
 ## 9. Como reproduzir as análises
 
@@ -244,20 +246,20 @@ Os 22 pontos planejados somam as 4 features que vieram da Sprint 2 (8 pontos), a
 | shift_edit | #50 | 1 | Sprint 2 | Entregue (#148) |
 | history_global | #38 | 2 | Sprint 2 | Entregue (#150) |
 | history_global_export | #39 | 3 | Sprint 2 | Entregue (#153) |
-| history_turnstile | #42 | 2 | Sprint 2 | ⟨ ⟩ |
+| history_turnstile | #42 | 2 | Sprint 2 | Não entregue (`@wip`) |
 | landing_page | #92 | 1 | Nova | Entregue (#104) |
 | validation_terminal | #131 | 1 | Nova | Entregue (#134) |
-| Terminal com modo FastPass | #132 | 1 | Nova | ⟨ ⟩ |
-| fastpass_quota | #36 | 1 | Bônus | ⟨ ⟩ |
-| fastpass_status | #37 | 1 | Bônus | ⟨ ⟩ |
-| fastpass_access_control | #32 | 1 | Bônus | ⟨ ⟩ |
-| fastpass_enroll | #33 | 1 | Bônus | ⟨ ⟩ |
-| fastpass_notification | #34 | 1 | Bônus | ⟨ ⟩ |
-| fastpass_pass | #35 | 1 | Bônus | ⟨ ⟩ |
-| timeframe_add | #52 | 1 | Bônus | ⟨ ⟩ |
-| timeframe_removal | #53 | 1 | Bônus | ⟨ ⟩ |
-| timeframe_settings | #54 | 2 | Bônus | ⟨ ⟩ |
-| turnstile_mode | #57 | 1 | Bônus | ⟨ ⟩ |
+| Terminal com modo FastPass | #132 | 1 | Nova | Não entregue |
+| fastpass_quota | #36 | 1 | Bônus | Entregue (#160) |
+| fastpass_status | #37 | 1 | Bônus | Entregue (#160) |
+| fastpass_access_control | #32 | 1 | Bônus | Não entregue (`@wip`) |
+| fastpass_enroll | #33 | 1 | Bônus | Não entregue (`@wip`) |
+| fastpass_notification | #34 | 1 | Bônus | Não entregue (`@wip`) |
+| fastpass_pass | #35 | 1 | Bônus | Não entregue (`@wip`) |
+| timeframe_add | #52 | 1 | Bônus | Não entregue (`@wip`) |
+| timeframe_removal | #53 | 1 | Bônus | Não entregue (`@wip`) |
+| timeframe_settings | #54 | 2 | Bônus | Não entregue (`@wip`) |
+| turnstile_mode | #57 | 1 | Bônus | Não entregue (`@wip`) |
 | **Total** | | **22** | | **10** |
 
 ## 11. Uso de IA
