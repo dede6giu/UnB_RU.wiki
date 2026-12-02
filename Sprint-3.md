@@ -70,27 +70,36 @@ As duas versões foram medidas com os mesmos comandos (seção 9).
 
 Medida com a nota de complexidade de cada método no RubyCritic (Flog). Os testes do RSpec e do Cucumber continuaram passando antes e depois de cada refatoração.
 
-| Método | Antes | Depois | Issue | PR | Responsável | O que foi feito |
-| :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `StatementPdf#render` | 48,7 | 5,1 | #108 | #140 | Evelyn | Dividido em métodos menores: criar o documento, cabeçalho, totais e tabela |
-| `StatementsController#export_pdf` | 21,1 | 10,1 | #109 | #139 | Evelyn | Filtros repetidos viraram o método `filters`; a montagem do PDF foi para `statement_pdf` |
-| `StatementsController#show` | 18,0 | 7,8 | #109 | #139 | Evelyn | A consulta dos lançamentos foi para `filtered_transactions` |
-| `AccessControlController#check` | 16,4 | 13,8 | #131 | #134 | Evelyn | A regra de cobrar a refeição foi para `Student#pay_meal`, usada também pelo Terminal de Validação |
-| `StatementsController#filtered_transactions` | 17,2 | 12,8 | #75 | #151 | Evelyn | Com os filtros novos o método subiu para 17,2; os filtros passaram a ser lidos uma vez só |
-| `Shift#must_not_overlap_another_shift` | 27,9 | 7,2 | #152 | #151 | Evelyn | A busca dos outros turnos foi para `other_shifts` e a comparação dos horários para `overlaps?` |
-| `RestaurantsController#update` e `TurnstilesController#update` | 20,1 | 7,1 | #115 | #142 | Evelyn | Retiradas as respostas em JSON geradas pelo scaffold, que o sistema não usa |
-| `RestaurantsController#destroy` e `TurnstilesController#destroy` | 20,0 | 5,0 | #115 | #142 | Evelyn | Idem |
-| `RestaurantsController#create` e `TurnstilesController#create` | 19,7 | 6,8 | #115 | #142 | Evelyn | Idem |
-| `MenuCatalog#widget_menu_at` | 36,9 | 10,7 | #110 | #156 | Anna | A decisão de qual refeição mostrar foi para o novo `widget_meal_at` (18,8), com retorno antecipado, valores padrão no lugar de atribuições repetidas e o novo `meal_starts_at` no lugar do `SERVING_WINDOWS.fetch(...).first` repetido |
-| `MenusController#show` | 24,7 | 13,2 | #111 | #156 | Anna | O carregamento de `@menus` e `@current_meal_key` foi para o novo método privado `load_menus` (12,7) |
-| `AccessPointsController#create` | 29,8 | 12,9 | #112 | #155 | Anna | Extração da validação e da troca de catraca em métodos privados |
-| `create` dos logins de admin, operador e estudante | 25,0 | 8,5 | #113 | #147 | José Antônio | A validação do usuário, a autenticação e a resposta de falha foram para métodos privados (`valid_userid`, `authenticate_*` e `failed_login`) |
-| `StudentSessionsController#newacc` | 21,5 | 16,0 | #114 | #147 | José Antônio | A criação da conta foi para o método privado `create_new_student`, que devolve se salvou e a conta com os erros |
-| `GlobalHistoryPdf#rows` | 23,2 | 10,6 | — | #179 | Luca | O cabeçalho virou a constante `HEADERS` e a montagem de cada linha foi para `access_row`, `student_name`, `status_label` e `reason_label` |
-| `CreditCard#expiry_not_in_the_past` | 16,6 | 8,2 | — | #171 | Evelyn | O cálculo do último dia da validade foi para `last_valid_day` |
-| `StatementsController#prepare_page` | 16,1 | 13,1 | — | #171 | Evelyn | Os totais dos cards foram para `prepare_totals` |
-| `StatementPdf#write_header` | 15,9 | 13,5 | — | #171 | Evelyn | A linha dos filtros foi para `filters_line` |
-| `RechargesController#create` | 15,2 | 8,2 | — | #171 | Evelyn | A resposta de erro foi para `render_error` |
+### 4.1. Métodos acima do limite (Flog ≥ 20)
+
+| Método | Antes | Depois | Issue | PR | O que foi feito |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `StatementPdf#render` | 48,7 | 5,1 | #108 | #140 | Dividido em métodos menores: criar o documento, cabeçalho, totais e tabela |
+| `StatementsController#export_pdf` | 21,1 | 10,1 | #109 | #139 | Filtros repetidos viraram o método `filters`; a montagem do PDF foi para `statement_pdf` |
+| `Shift#must_not_overlap_another_shift` | 27,9 | 7,2 | #152 | #151 | A busca dos outros turnos foi para `other_shifts` e a comparação dos horários para `overlaps?` |
+| `RestaurantsController#update` e `TurnstilesController#update` | 20,1 | 7,1 | #115 | #142 | Retiradas as respostas em JSON geradas pelo scaffold, que o sistema não usa |
+| `RestaurantsController#destroy` e `TurnstilesController#destroy` | 20,0 | 5,0 | #115 | #142 | Idem |
+| `RestaurantsController#create` e `TurnstilesController#create` | 19,7 | 6,8 | #115 | #142 | Idem (feito junto com `update` e `destroy`, por isso fica nesta tabela) |
+| `MenuCatalog#widget_menu_at` | 36,9 | 10,7 | #110 | #156 | A decisão de qual refeição mostrar foi para o novo `widget_meal_at` (18,8), com retorno antecipado, valores padrão no lugar de atribuições repetidas e o novo `meal_starts_at` no lugar do `SERVING_WINDOWS.fetch(...).first` repetido |
+| `MenusController#show` | 24,7 | 13,2 | #111 | #156 | O carregamento de `@menus` e `@current_meal_key` foi para o novo método privado `load_menus` (12,7) |
+| `AccessPointsController#create` | 29,8 | 12,9 | #112 | #155 | Extração da validação e da troca de catraca em métodos privados |
+| `create` dos logins de admin, operador e estudante | 25,0 | 8,5 | #113 | #147 | A validação do usuário, a autenticação e a resposta de falha foram para métodos privados (`valid_userid`, `authenticate_*` e `failed_login`) |
+| `StudentSessionsController#newacc` | 21,5 | 16,0 | #114 | #147 | A criação da conta foi para o método privado `create_new_student`, que devolve se salvou e a conta com os erros |
+| `GlobalHistoryPdf#rows` | 23,2 | 10,6 | — | #179 | O cabeçalho virou a constante `HEADERS` e a montagem de cada linha foi para `access_row`, `student_name`, `status_label` e `reason_label` |
+
+### 4.2. Melhorias adicionais (métodos já abaixo de 20)
+
+Métodos que já estavam abaixo do limite, mas foram simplificados junto com outra refatoração ou por estarem perto dele.
+
+| Método | Antes | Depois | Issue | PR | O que foi feito |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `StatementsController#show` | 18,0 | 7,8 | #109 | #139 | A consulta dos lançamentos foi para `filtered_transactions` |
+| `AccessControlController#check` | 16,4 | 13,8 | #131 | #134 | A regra de cobrar a refeição foi para `Student#pay_meal`, usada também pelo Terminal de Validação |
+| `StatementsController#filtered_transactions` | 17,2 | 12,8 | #75 | #151 | Com os filtros novos o método subiu para 17,2; os filtros passaram a ser lidos uma vez só |
+| `CreditCard#expiry_not_in_the_past` | 16,6 | 8,2 | — | #171 | O cálculo do último dia da validade foi para `last_valid_day` |
+| `StatementsController#prepare_page` | 16,1 | 13,1 | — | #171 | Os totais dos cards foram para `prepare_totals` |
+| `StatementPdf#write_header` | 15,9 | 13,5 | — | #171 | A linha dos filtros foi para `filters_line` |
+| `RechargesController#create` | 15,2 | 8,2 | — | #171 | A resposta de erro foi para `render_error` |
 
 ## 5. Cobertura dos testes (SimpleCov)
 
@@ -262,7 +271,39 @@ Os 22 pontos planejados somam as 4 features que vieram da Sprint 2 (8 pontos), a
 | turnstile_mode | #57 | 1 | Bônus | Não entregue (`@wip`) |
 | **Total** | | **22** | | **10** |
 
-## 11. Uso de IA
+## 11. Contribuições por integrante
+
+**Anna Luiza**
+- **Refatoração:** cardápio (`MenuCatalog#widget_menu_at` e `MenusController#show`) e criação de ponto de acesso (`AccessPointsController#create`) (#155, #156).
+- **Tradução das features:** logins e cadastro do estudante, FastPass (passe e validação), histórico da catraca e time-frames (#161, #162, #168, #177).
+- **Testes:** testes do cardápio (#169).
+- **Documentação:** parte do RDoc e os itens que faltavam para chegar a 100% (#170, #180).
+- **Correções:** redirecionamento no login/logout, ajustes finais e steps do cardápio na página inicial (#154, #178, #181).
+
+**Evelyn Soares**
+- **Refatoração:** extrato e PDF do extrato, recarga, validade do cartão, controle de acesso e respostas JSON de restaurante e catraca (#139, #140, #142, #151, #171).
+- **Features novas:** Terminal de Validação, filtros do extrato por refeição e restaurante, cotas e status do FastPass, e histórico global saindo do `@wip` (#134, #151, #159, #160).
+- **Tradução das features:** recarga, extrato, página inicial, terminal, turnos, FastPass (inscrição, notificação e modo da catraca) e demais ajustes (#157, #158, #164, #167, #173).
+- **Testes:** sad paths do PDF e da página inicial (#145).
+- **Documentação:** RDoc dos logins, do `exigir_admin` e dos arquivos gerados pelo Rails (#172).
+
+**Gustavo Henrique**
+- **Feature nova:** edição dos turnos de cada refeição (#148).
+- **Tradução das features:** cardápio público, widget e turnos (#174, #175).
+- **Testes:** testes do controller de turnos do admin (#176).
+
+**José Antônio**
+- **Refatoração:** logins de admin, operador e estudante e cadastro do estudante (#147).
+- **Tradução das features:** restaurante, catraca, ponto de acesso e steps do cardápio (commits `26e44dd`, `4a6803c`, `c3cd748`, `357720f`, `6b24224`).
+- **Testes:** RSpec de restaurante e catraca, e cobertura completa do cadastro e login do estudante (#137, #149).
+- **Documentação:** primeira rodada do RDoc nos métodos e classes (#130).
+
+**Luca Cirino**
+- **Features novas:** histórico global de acessos e exportação em PDF com filtros (#150, #153).
+- **Refatoração e documentação:** PDF do histórico global (#179).
+- **Tradução das features:** controle de acesso, histórico global e exportação (#163, #165, #166).
+
+## 12. Uso de IA
 
 | Integrante | Ferramenta | Parte do projeto | Estratégia |
 | :--- | :--- | :--- | :--- |
