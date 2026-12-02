@@ -87,6 +87,10 @@ Medida com a nota de complexidade de cada método no RubyCritic (Flog). Os teste
 | `create` dos logins de admin, operador e estudante | 25,0 | 8,5 | #113 | #147 | ⟨ ⟩ |
 | `StudentSessionsController#newacc` | 21,5 | 16,0 | #114 | #147 | ⟨ ⟩ |
 | `GlobalHistoryPdf#rows` | 23,2 | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
+| `CreditCard#expiry_not_in_the_past` | 16,6 | 8,2 | — | #171 | O cálculo do último dia da validade foi para `last_valid_day` |
+| `StatementsController#prepare_page` | 16,1 | 13,1 | — | #171 | Os totais dos cards foram para `prepare_totals` |
+| `StatementPdf#write_header` | 15,9 | 13,5 | — | #171 | A linha dos filtros foi para `filters_line` |
+| `RechargesController#create` | 15,2 | 8,2 | — | #171 | A resposta de erro foi para `render_error` |
 
 ## 5. Cobertura dos testes (SimpleCov)
 
