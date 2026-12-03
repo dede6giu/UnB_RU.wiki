@@ -10,14 +10,6 @@
 | José Antônio Alcântara da Silva de Andrade | 232013031 | **Product Owner** e desenvolvedor |
 | Luca Valderramos Cirino | 211066140 | Desenvolvedor |
 
-### Entrega
-
-| Item | Link |
-| :--- | :--- |
-| Pull Request final | ⟨ ⟩ |
-| Arquivo `.txt` (repositório, nomes e matrículas) | ⟨ ⟩ |
-| Vídeo da apresentação | ⟨ ⟩ |
-
 ## 2. Critérios da Sprint 3
 
 O foco da sprint foi refatorar e documentar o código já entregue, seguindo o Capítulo 9 do ESaaS (Edição 1.2.1), sem mudar o comportamento do sistema.
